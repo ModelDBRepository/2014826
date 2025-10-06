@@ -1,0 +1,124 @@
+ParmFitness: Unnamed multiple run protocol
+	FitnessGenerator: -40
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=-40
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: -30
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=-30
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: -20
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=-20
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: -10
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=-10
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: 0
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=0
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: 10
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=10
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: 20
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=20
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: 30
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=30
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: 40
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=40
+		RegionFitness:	VClamp[0].i
+
+	FitnessGenerator: 50
+		RunStatement:	2, VClamp[0].dur[0]=10.13
+				2, VClamp[0].dur[1]=20
+				2, VClamp[0].dur[2]=100
+				2, VClamp[0].amp[0]=-80
+				2, VClamp[0].amp[2]=-80
+				2, thi2_nax_10um=thi1_nax_10um
+				2, qg_nax_10um=qd_nax_10um
+				2, VClamp[0].amp[1]=50
+		RegionFitness:	VClamp[0].i
+
+	Parameters:
+		"Rd_nax_10um", 0.035701, 0.0001, 0.1, 1, 1
+		"soma.gbar_nax_10um(0.5)", 1.2563, 0.01, 5, 1, 0
+		"Rg_nax_10um", 0.010547, 0.01, 5, 1, 0
+		"Ra_nax_10um", 0.14552, 0.01, 5, 1, 0
+		"Rb_nax_10um", 0.48166, 0.01, 5, 1, 0
+		"tha_nax_10um", -44.888, -80, -10, 1, 0
+		"qa_nax_10um", 6.004, 0.0001, 10, 1, 1
+		"thi1_nax_10um", -59.385, -80, -10, 1, 0
+		"qd_nax_10um", 11.04, 1, 20, 1, 0
+		"thinf_nax_10um", -65.627, -80, -10, 1, 0
+		"qinf_nax_10um", 10.386, 0.1, 20, 1, 0
+End ParmFitness

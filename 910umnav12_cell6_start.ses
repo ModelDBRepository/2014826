@@ -1,0 +1,127 @@
+{load_file("nrngui.hoc")}
+objectvar save_window_, rvp_
+objectvar scene_vector_[17]
+objectvar ocbox_, ocbox_list_, scene_, scene_list_
+{ocbox_list_ = new List()  scene_list_ = new List()}
+{pwman_place(0,0,0)}
+
+//Begin I/V Clamp Electrode
+{
+load_file("electrod.hoc")
+}
+{
+ocbox_=new Electrode(0)
+execute("can_locate=1 sec=\"soma\" xloc=0.5 locate(0)", ocbox_)
+execute("vc.dur[0]=10.13 vc.amp[0]=-80", ocbox_)
+execute("vc.dur[1]=20 vc.amp[1]=-10", ocbox_)
+execute("vc.dur[2]=100 vc.amp[2]=-80", ocbox_)
+execute("stim.del=0.1 stim.dur=0.1 stim.amp=0", ocbox_)
+execute("vcsteps=5", ocbox_)
+execute("samp=stim.amp  store_vclamp() glyph()", ocbox_)
+ocbox_ = ocbox_.v1
+ocbox_.map("I/V Clamp Electrode", 276, 276, 294.3, 635.4)
+}
+objref ocbox_
+//End I/V Clamp Electrode
+
+
+//Begin MulRunFitter[0]
+{
+load_file("mulfit.hoc", "MulRunFitter")
+}
+{
+ocbox_ = new MulRunFitter(1)
+}
+{object_push(ocbox_)}
+{
+version(6)
+ranfac = 2
+fspec = new File("910umnav12_cell6_start.ses.ft1")
+fdat = new File("910umnav12_cell6_start.ses.fd1")
+read_data()
+build()
+}
+opt.set_optimizer("MulfitPraxWrap")
+{object_push(opt.optimizer)}
+{
+nstep = 0
+}
+{object_pop()}
+{p.gengui(0, 477, 210, 293.4, 458.1)}
+{p.showargs(1816, 105, 297.9, 370.8)}
+{p.showdomain(940, 829, 230.4, 241.2)}
+{optrestore(1470, 606, 328.5, 586.8)}
+{object_pop()}
+{
+ocbox_.map("MulRunFitter[0]", 930, 174, 366.3, 491.4)
+}
+objref ocbox_
+//End MulRunFitter[0]
+
+{
+ocbox_ = new VBox()
+ocbox_list_.prepend(ocbox_)
+ocbox_.intercept(1)
+}
+{
+save_window_ = new Graph(0)
+save_window_.size(-175,125,-0.1,1.1)
+scene_vector_[2] = save_window_
+{save_window_.view(-175, -0.1, 300, 1.2, 85, 351, 192.6, 180.05)}
+save_window_.xaxis(-150,100,0,5,0,0,1)
+save_window_.yaxis(-0,1,0,5,0,0,1)
+save_window_.label(0.1, 0.9, "steady-state curves", 2, 1, 0, 0, 1)
+save_window_.addexpr("minf_nax_10um", 3, 2, 3000, 0, 2)
+save_window_.addexpr("hinf_nax_10um", 2, 2, 3000, 0, 2)
+}
+{
+save_window_ = new Graph(0)
+save_window_.size(-175,125,-1,11)
+scene_vector_[3] = save_window_
+{save_window_.view(-175, -1, 300, 12, 85, 351, 192.6, 180.05)}
+save_window_.xaxis(-150,100,0,5,0,0,1)
+save_window_.yaxis(-0,10,0,5,0,0,1)
+save_window_.label(0.1, 0.9, "time constants (ms)", 2, 1, 0, 0, 1)
+save_window_.addexpr("mtau_nax_10um", 3, 2, 3000, 0, 2)
+save_window_.addexpr("htau_nax_10um", 2, 2, 3000, 0, 2)
+save_window_.label(0.1, 0.4, "tau_inact.", 2, 1, 0, 0, 2)
+save_window_.label(0.4, 0.17, "tau_act.", 2, 1, 0, 0, 3)
+}
+{
+xpanel("", 0)
+xbutton("run ","runk()")
+xpanel()
+}
+{
+ocbox_ = ocbox_list_.object(0)
+ocbox_.intercept(0)
+ocbox_.map("nax kinetics", 85, 351, 214.2, 453.6)
+}
+objref ocbox_
+{
+xpanel("RunControl", 0)
+v_init = -65
+xvalue("Init","v_init", 1,"stdinit()", 1, 1 )
+xbutton("Init & Run","run()")
+xbutton("Stop","stoprun=1")
+runStopAt = 5
+xvalue("Continue til","runStopAt", 1,"{continuerun(runStopAt) stoprun=1}", 1, 1 )
+runStopIn = 1
+xvalue("Continue for","runStopIn", 1,"{continuerun(t + runStopIn) stoprun=1}", 1, 1 )
+xbutton("Single Step","steprun()")
+t = 3500.1
+xvalue("t","t", 2 )
+tstop = 3500
+xvalue("Tstop","tstop", 1,"tstop_changed()", 0, 1 )
+dt = 0.025
+xvalue("dt","dt", 1,"setdt()", 0, 1 )
+steps_per_ms = 40
+xvalue("Points plotted/ms","steps_per_ms", 1,"setdt()", 0, 1 )
+screen_update_invl = 0.05
+xvalue("Scrn update invl","screen_update_invl", 1,"", 0, 1 )
+realtime = 0.9
+xvalue("Real Time","realtime", 0,"", 0, 1 )
+xpanel(1452,102)
+}
+objectvar scene_vector_[1]
+{doNotify()}
